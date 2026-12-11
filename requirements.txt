@@ -1,0 +1,33 @@
+
+# ==================================================
+# LinguaDaily V08 Final
+# Personalized Language Learning System
+# Tested Python version: 3.12.16
+# ==================================================
+
+# 01. Web Application
+streamlit==1.68.0
+
+# 02. Data Analysis and Visualization
+pandas==3.1.2
+altair==6.3.0
+
+# 03. News Acquisition and Content Extraction
+requests==2.34.2
+feedparser==6.0.14
+trafilatura==2.4.0
+
+# 04. Translation and Language Processing
+deep-translator==1.11.4
+underthesea==9.5.0
+opencc-python-reimplemented==0.1.7
+
+# 05. Text-to-Speech
+gTTS==2.5.4
+
+# 06. Dependency Compatibility
+click==8.1.8
+huggingface_hub==0.36.0
+
+# Taiwan Timezone
+tzdata==2026.6

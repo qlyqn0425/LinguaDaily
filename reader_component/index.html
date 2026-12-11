@@ -1,0 +1,891 @@
+
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+
+<style>
+
+/* ==========================================
+   LinguaDaily V08
+   Interactive Reading Experience
+   ========================================== */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 12px;
+    font-family: Arial, "Microsoft JhengHei", sans-serif;
+    color: #5B3922;
+    background: transparent;
+}
+
+/* 1. 文章閱讀區 */
+
+#reader {
+    max-width: 960px;
+    margin: auto;
+    padding: 30px 34px;
+    background: #FFFDF8;
+    border: 1px solid #EBD8C4;
+    border-radius: 16px;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 20px;
+    line-height: 2.05;
+    letter-spacing: 0.15px;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    box-shadow: 0 3px 12px rgba(91, 57, 34, 0.04);
+}
+
+/* 2. 單字互動效果 */
+
+.word {
+    cursor: pointer;
+    border-radius: 4px;
+    transition:
+        background 0.15s,
+        color 0.15s;
+}
+
+.word:hover,
+.word:focus,
+.word.active {
+    background: #F5D9C5;
+    color: #B94F36;
+}
+
+.word:focus-visible {
+    outline: 2px solid #B94F36;
+    outline-offset: 2px;
+}
+
+.word.saved {
+    color: #B94F36;
+    border-bottom: 2px solid #D99832;
+}
+
+/* 3. 懸浮翻譯卡片 */
+
+#popup {
+    display: none;
+    position: absolute;
+    z-index: 999;
+    width: 300px;
+    max-width: calc(100vw - 24px);
+    background: #FFFFFF;
+    border: 1px solid #EBD8C4;
+    border-top: 3px solid #B94F36;
+    border-radius: 14px;
+    padding: 18px;
+    box-shadow: 0 8px 30px rgba(91, 57, 34, 0.15);
+    overflow-wrap: anywhere;
+}
+
+#popup::before {
+    content: "WORD EXPLORER";
+    display: block;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    color: #89634D;
+    margin-bottom: 10px;
+}
+
+#popup-word {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 25px;
+    font-weight: bold;
+    color: #B94F36;
+    margin-bottom: 8px;
+    padding-right: 18px;
+}
+
+#popup-meaning {
+    font-size: 17px;
+    line-height: 1.65;
+    color: #5B3922;
+    margin-bottom: 10px;
+}
+
+#popup-level {
+    font-size: 12px;
+    color: #89634D;
+    margin-bottom: 14px;
+}
+
+/* 4. 發音與收藏按鈕 */
+
+.actions {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    padding-top: 12px;
+    border-top: 1px solid #EBD8C4;
+}
+
+button {
+    border: 1px solid #EBD8C4;
+    background: #F5E7D7;
+    color: #79553C;
+    border-radius: 8px;
+    padding: 9px 12px;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 600;
+    transition: background 0.15s;
+}
+
+button:hover {
+    background: #EBD8C4;
+}
+
+button:focus-visible {
+    outline: 2px solid #B94F36;
+    outline-offset: 2px;
+}
+
+#save {
+    background: #B94F36;
+    border-color: #B94F36;
+    color: #FFFFFF;
+}
+
+#save:hover:not(:disabled) {
+    background: #9D402C;
+}
+
+button:disabled {
+    opacity: 0.55;
+    cursor: default;
+}
+
+#save:disabled {
+    background: #F5E7D7;
+    border-color: #EBD8C4;
+    color: #79553C;
+}
+
+/* 5. 操作提示與音訊 */
+
+#message {
+    color: #89634D;
+    font-size: 12px;
+    line-height: 1.6;
+    margin-top: 10px;
+}
+
+#player {
+    width: 100%;
+    margin-top: 12px;
+    display: none;
+    accent-color: #B94F36;
+}
+
+#close {
+    position: absolute;
+    right: 8px;
+    top: 8px;
+    padding: 3px 8px;
+    border: none;
+    background: transparent;
+    color: #89634D;
+    font-size: 19px;
+}
+
+#close:hover {
+    color: #B94F36;
+    background: #FFF8F0;
+}
+
+/* 6. 閱讀區品牌頁尾 */
+
+.footer {
+    max-width: 960px;
+    margin: 12px auto;
+    font-size: 12px;
+    color: #89634D;
+    letter-spacing: 0.5px;
+    text-align: center;
+}
+
+/* 7. 響應式版面 */
+
+@media (max-width: 600px) {
+
+    body {
+        padding: 6px;
+    }
+
+    #reader {
+        padding: 20px 16px;
+        font-size: 18px;
+        line-height: 1.95;
+    }
+
+    #popup {
+        width: 280px;
+        padding: 15px;
+    }
+
+    #popup-word {
+        font-size: 23px;
+    }
+
+}
+
+
+/* STEP 33.0.1.1
+   Vietnamese Reader Typography */
+
+#reader[lang="vi"],
+#popup[lang="vi"] #popup-word {
+
+    font-family:
+        Arial,
+        "Segoe UI",
+        "Noto Sans",
+        sans-serif !important;
+
+    letter-spacing: normal !important;
+
+    word-spacing: normal !important;
+
+    font-kerning: normal;
+
+    font-variant-ligatures: normal;
+
+}
+
+#reader[lang="vi"] {
+
+    line-height: 2.1 !important;
+
+    overflow-wrap: break-word;
+
+    word-break: normal;
+
+}
+
+#reader[lang="vi"] .word {
+
+    letter-spacing: normal !important;
+
+    font-family: inherit !important;
+
+    line-height: inherit;
+
+}
+
+#popup[lang="vi"] #popup-word {
+
+    line-height: 1.6 !important;
+
+    padding-top: 4px;
+
+    padding-bottom: 4px;
+
+}
+
+
+</style>
+</head>
+
+<body>
+
+<div id="reader"></div>
+
+<div id="popup">
+
+    <button id="close">×</button>
+
+    <div id="popup-word"></div>
+    <div id="popup-meaning"></div>
+    <div id="popup-level"></div>
+
+    <div class="actions">
+        <button id="audio">🔊 發音</button>
+        <button id="save">☆ 收藏</button>
+        <button id="retry">重新查詢</button>
+    </div>
+
+    <audio id="player" controls></audio>
+
+    <div id="message"></div>
+
+</div>
+
+<div class="footer">
+    LinguaDaily · Read, Learn, Grow
+</div>
+
+<script>
+
+const reader = document.getElementById("reader");
+const popup = document.getElementById("popup");
+const wordLabel = document.getElementById("popup-word");
+const meaningLabel = document.getElementById("popup-meaning");
+const levelLabel = document.getElementById("popup-level");
+const audioButton = document.getElementById("audio");
+const saveButton = document.getElementById("save");
+const retryButton = document.getElementById("retry");
+const player = document.getElementById("player");
+const message = document.getElementById("message");
+
+let currentArgs = {};
+let activeWord = "";
+let activeElement = null;
+let articleId = "";
+let hoverTimer = null;
+let closeTimer = null;
+let pending = null;
+let handledResponse = "";
+
+let meanings = {};
+let savedWords = new Set();
+
+
+// ==========================================
+// 1. Streamlit 雙向溝通
+// ==========================================
+
+function sendMessage(type, data = {}) {
+
+    window.parent.postMessage({
+
+        isStreamlitMessage: true,
+
+        type: type,
+
+        ...data
+
+    }, "*");
+
+}
+
+function resizeFrame() {
+
+    const height = Math.max(
+
+        document.body.scrollHeight,
+
+        reader.offsetHeight + 80
+
+    );
+
+    sendMessage(
+
+        "streamlit:setFrameHeight",
+
+        {height: height}
+
+    );
+
+}
+
+function sendAction(action, word) {
+
+    if (!word || pending) return;
+
+    const requestId =
+
+        Date.now().toString()
+
+        + Math.random().toString(36).slice(2);
+
+    pending = {
+
+        action: action,
+
+        word: word,
+
+        request_id: requestId
+
+    };
+
+    updatePopup();
+
+    sendMessage(
+
+        "streamlit:setComponentValue",
+
+        {
+
+            value: pending,
+
+            dataType: "json"
+
+        }
+
+    );
+
+}
+
+
+// ==========================================
+// 2. 詞彙卡片定位
+// ==========================================
+
+function positionPopup() {
+
+    if (!activeElement) return;
+
+    const rect = activeElement.getBoundingClientRect();
+
+    const left = Math.max(
+
+        12,
+
+        Math.min(
+
+            rect.left + window.scrollX,
+
+            window.innerWidth - popup.offsetWidth - 12
+
+        )
+
+    );
+
+    popup.style.left = left + "px";
+
+    popup.style.top =
+
+        rect.bottom + window.scrollY + 5 + "px";
+
+    resizeFrame();
+
+}
+
+
+// ==========================================
+// 3. 顯示詞彙資料
+// ==========================================
+
+function updatePopup() {
+
+    if (!activeWord) return;
+
+    const data = meanings[activeWord];
+
+    const busy = Boolean(pending);
+
+    wordLabel.textContent = activeWord;
+
+    if (data && data.success) {
+
+        meaningLabel.textContent = data.meaning;
+
+        levelLabel.textContent =
+
+            (data.level || "")
+
+            + " · "
+
+            + (data.meaning_source || "");
+
+    } else if (
+
+        pending && pending.word === activeWord
+
+        && pending.action === "lookup"
+
+    ) {
+
+        meaningLabel.textContent = "正在取得中文翻譯…";
+
+        levelLabel.textContent = "";
+
+    } else {
+
+        meaningLabel.textContent =
+
+            "尚未取得中文釋義";
+
+        levelLabel.textContent = "";
+
+    }
+
+    const collected = savedWords.has(activeWord);
+
+    saveButton.textContent = collected
+
+        ? "✓ 已收藏"
+
+        : "☆ 收藏";
+
+    saveButton.disabled =
+
+        busy || collected || !(data && data.success);
+
+    audioButton.disabled = busy;
+
+    retryButton.disabled = busy;
+
+    retryButton.style.display =
+
+        data && data.success ? "none" : "inline-block";
+
+    positionPopup();
+
+}
+
+
+// ==========================================
+// 4. 開啟及關閉詞彙卡片
+// ==========================================
+
+function openPopup(element) {
+
+    clearTimeout(closeTimer);
+
+    const word = element.dataset.word;
+
+    if (activeWord !== word) {
+
+        player.pause();
+
+        player.removeAttribute("src");
+
+        player.style.display = "none";
+
+        message.textContent = "";
+
+    }
+
+    if (activeElement) {
+
+        activeElement.classList.remove("active");
+
+    }
+
+    activeElement = element;
+
+    activeWord = word;
+
+    element.classList.add("active");
+
+    popup.style.display = "block";
+
+    updatePopup();
+
+    const data = meanings[word];
+
+    if ((!data || !data.success) && !pending) {
+
+        sendAction("lookup", word);
+
+    }
+
+}
+
+function closePopup() {
+
+    popup.style.display = "none";
+
+    if (activeElement) {
+
+        activeElement.classList.remove("active");
+
+    }
+
+    activeElement = null;
+
+    activeWord = "";
+
+    player.pause();
+
+    resizeFrame();
+
+}
+
+function scheduleClose() {
+
+    clearTimeout(closeTimer);
+
+    closeTimer = setTimeout(closePopup, 350);
+
+}
+
+popup.addEventListener("mouseenter", () => {
+
+    clearTimeout(closeTimer);
+
+    clearTimeout(hoverTimer);
+
+});
+
+popup.addEventListener("mouseleave", scheduleClose);
+
+document.getElementById("close").onclick = closePopup;
+
+
+// ==========================================
+// 5. 建立文章及詞彙互動
+// ==========================================
+
+function renderArticle(tokens) {
+
+    reader.replaceChildren();
+
+    for (const token of tokens) {
+
+        if (!token.is_word) {
+
+            reader.appendChild(
+
+                document.createTextNode(token.text)
+
+            );
+
+            continue;
+
+        }
+
+        const span = document.createElement("span");
+
+        span.className = "word";
+
+        span.textContent = token.text.normalize("NFC");
+
+        span.dataset.word = token.word;
+
+        span.tabIndex = 0;
+
+        if (savedWords.has(token.word)) {
+
+            span.classList.add("saved");
+
+        }
+
+        span.addEventListener("mouseenter", () => {
+
+            clearTimeout(hoverTimer);
+
+            clearTimeout(closeTimer);
+
+            const data = meanings[token.word];
+
+            hoverTimer = setTimeout(
+
+                () => openPopup(span),
+
+                data && data.success ? 150 : 500
+
+            );
+
+        });
+
+        span.addEventListener("mouseleave", () => {
+
+            clearTimeout(hoverTimer);
+
+            scheduleClose();
+
+        });
+
+        span.addEventListener("click", () => {
+
+            clearTimeout(hoverTimer);
+
+            openPopup(span);
+
+        });
+
+        span.addEventListener("focus", () => {
+
+            openPopup(span);
+
+        });
+
+        span.addEventListener("keydown", event => {
+
+            if (event.key === "Escape") {
+
+                closePopup();
+
+            }
+
+        });
+
+        reader.appendChild(span);
+
+    }
+
+}
+
+
+// ==========================================
+// 6. 發音、收藏及重試
+// ==========================================
+
+audioButton.onclick = () => {
+
+    sendAction("audio", activeWord);
+
+};
+
+saveButton.onclick = () => {
+
+    sendAction("save", activeWord);
+
+};
+
+retryButton.onclick = () => {
+
+    sendAction("lookup", activeWord);
+
+};
+
+
+// ==========================================
+// 7. 接收 Python 回傳結果
+// ==========================================
+
+function handleResponse(response) {
+
+    if (!response || !response.request_id) return;
+
+    if (response.request_id === handledResponse) return;
+
+    handledResponse = response.request_id;
+
+    pending = null;
+
+    if (response.action === "lookup") {
+
+        meanings[response.word] = response.data || {};
+
+    }
+
+    if (response.action === "save" && response.success) {
+
+        savedWords.add(response.word);
+
+        reader.querySelectorAll(".word").forEach(element => {
+
+            if (element.dataset.word === response.word) {
+
+                element.classList.add("saved");
+
+            }
+
+        });
+
+    }
+
+    if (response.word === activeWord) {
+
+        message.textContent = response.message || "";
+
+        if (response.action === "audio" && response.audio) {
+
+            player.src =
+
+                "data:audio/mpeg;base64," + response.audio;
+
+            player.style.display = "block";
+
+            player.play().catch(() => {
+
+                message.textContent = "請按播放器播放。";
+
+            });
+
+        }
+
+        updatePopup();
+
+    } else if (activeWord) {
+
+        updatePopup();
+
+    }
+
+}
+
+
+// ==========================================
+// 8. 接收 Streamlit 文章資料
+// ==========================================
+
+window.addEventListener("message", event => {
+
+    if (event.source !== window.parent) return;
+
+    if (event.data.type !== "streamlit:render") return;
+
+    currentArgs = event.data.args || {};
+
+    // STEP 33.0.1.1
+    // Set typography language
+
+    const displayLanguage =
+        currentArgs.language === "Vietnamese"
+    	    ? "vi"
+     	    : "en";
+
+    document.getElementById("reader").lang =
+        displayLanguage;
+
+    document.getElementById("popup").lang =
+        displayLanguage;
+
+    const newArticleId = currentArgs.article_id || "";
+
+    if (newArticleId !== articleId) {
+
+        closePopup();
+
+        articleId = newArticleId;
+
+        pending = null;
+
+        meanings = currentArgs.meanings || {};
+
+        savedWords = new Set(
+
+            currentArgs.saved_words || []
+
+        );
+
+        renderArticle(currentArgs.tokens || []);
+
+    } else {
+
+        Object.assign(
+
+            meanings,
+
+            currentArgs.meanings || {}
+
+        );
+
+    }
+
+    handleResponse(currentArgs.response);
+
+    resizeFrame();
+
+});
+
+window.addEventListener("resize", resizeFrame);
+
+sendMessage(
+
+    "streamlit:componentReady",
+
+    {apiVersion: 1}
+
+);
+
+resizeFrame();
+
+</script>
+
+</body>
+</html>

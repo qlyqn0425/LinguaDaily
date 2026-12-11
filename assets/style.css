@@ -1,0 +1,1899 @@
+
+/* ==================================================
+   LinguaDaily V08
+   Warm Editorial Design System
+   暖調知性新聞雜誌風
+   ================================================== */
+
+
+/* 01. 品牌色彩變數 */
+
+:root {
+    --ld-brown: #5B3922;
+    --ld-orange: #E76F51;
+    --ld-primary: #B94F36;
+    --ld-yellow: #F6C453;
+    --ld-red: #C45A49;
+    --ld-earth: #EBD8C4;
+    --ld-ivory: #FFF8F0;
+
+    --ld-white: #FFFFFF;
+    --ld-muted: #89634D;
+    --ld-border: #E8D5C2;
+    --ld-cream: #FFF0CE;
+    --ld-soft-orange: #FCE5D8;
+    --ld-text: #493326;
+
+    --ld-radius: 16px;
+    --ld-shadow: 0 4px 18px rgba(91, 57, 34, 0.06);
+
+    --ld-font:
+        "Noto Sans TC",
+        "Microsoft JhengHei",
+        "Segoe UI",
+        sans-serif;
+
+    --ld-serif:
+        Georgia,
+        "Noto Serif TC",
+        "Microsoft JhengHei",
+        serif;
+}
+
+
+/* 02. 網頁背景及基礎版面 */
+
+.stApp {
+    background-color: var(--ld-ivory);
+    color: var(--ld-text);
+}
+
+[data-testid="stMainBlockContainer"] {
+    max-width: 1280px;
+    padding-top: 2.5rem;
+    padding-bottom: 3rem;
+}
+
+[data-testid="stHeader"] {
+    background-color: rgba(255, 248, 240, 0.95);
+}
+
+[data-testid="stMarkdownContainer"] {
+    line-height: 1.8;
+}
+
+
+/* 03. 標題及文字 */
+
+.stApp h1 {
+    font-family: var(--ld-serif);
+    color: var(--ld-brown);
+    font-weight: 700;
+    letter-spacing: -0.025em;
+    line-height: 1.25;
+}
+
+.stApp h2,
+.stApp h3 {
+    color: var(--ld-brown);
+    font-weight: 650;
+    line-height: 1.4;
+}
+
+.stApp h4,
+.stApp h5 {
+    color: var(--ld-brown);
+}
+
+.stApp p,
+.stApp label {
+    font-family: var(--ld-font);
+}
+
+[data-testid="stCaptionContainer"] {
+    color: var(--ld-muted);
+}
+
+.stApp a {
+    color: var(--ld-primary);
+    text-underline-offset: 3px;
+}
+
+.stApp a:hover {
+    color: var(--ld-brown);
+}
+
+
+/* 04. 側邊欄 Sidebar */
+
+[data-testid="stSidebar"] {
+    background: linear-gradient(
+        180deg,
+        #F5E8DA 0%,
+        #EBD8C4 100%
+    );
+
+    border-right: 1px solid var(--ld-border);
+}
+
+[data-testid="stSidebar"] h1,
+[data-testid="stSidebar"] h2,
+[data-testid="stSidebar"] h3 {
+    color: var(--ld-brown);
+}
+
+[data-testid="stSidebar"] [role="radiogroup"] {
+    gap: 5px;
+}
+
+[data-testid="stSidebar"] [role="radiogroup"] label {
+    padding: 9px 10px;
+    border-radius: 10px;
+    transition: background-color 0.2s ease;
+}
+
+[data-testid="stSidebar"] [role="radiogroup"] label:hover {
+    background-color: rgba(255, 255, 255, 0.65);
+}
+
+[data-testid="stSidebar"] [role="radiogroup"]
+label:has(input:checked) {
+    background-color: var(--ld-soft-orange);
+    box-shadow: inset 3px 0 0 var(--ld-primary);
+}
+
+
+/* 05. 按鈕 Buttons */
+
+.stButton > button,
+.stDownloadButton > button,
+.stFormSubmitButton > button {
+    border-radius: 10px;
+    min-height: 42px;
+    font-weight: 600;
+    border: 1px solid var(--ld-border);
+
+    transition:
+        background-color 0.2s ease,
+        border-color 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.stButton > button:not(:disabled):hover,
+.stDownloadButton > button:not(:disabled):hover,
+.stFormSubmitButton > button:not(:disabled):hover {
+    border-color: var(--ld-primary);
+    box-shadow: 0 3px 10px rgba(185, 79, 54, 0.10);
+}
+
+button[kind="primary"]:not(:disabled) {
+    background-color: var(--ld-primary);
+    border-color: var(--ld-primary);
+    color: var(--ld-white);
+}
+
+button[kind="primary"]:not(:disabled):hover {
+    background-color: #A3422E;
+    border-color: #A3422E;
+    color: var(--ld-white);
+}
+
+.stButton > button:disabled,
+.stFormSubmitButton > button:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+}
+
+button:focus-visible,
+a:focus-visible {
+    outline: 3px solid var(--ld-primary);
+    outline-offset: 3px;
+}
+
+
+/* 06. 輸入及選擇元件 */
+
+[data-baseweb="select"] > div,
+[data-baseweb="input"],
+[data-baseweb="textarea"] {
+    border-radius: 10px;
+}
+
+[data-testid="stTextInput"] input,
+[data-testid="stNumberInput"] input {
+    font-family: var(--ld-font);
+}
+
+[data-testid="stTextInput"],
+[data-testid="stSelectbox"],
+[data-testid="stDateInput"] {
+    margin-bottom: 0.3rem;
+}
+
+
+/* 07. 容器與資訊卡片 */
+
+[data-testid="stVerticalBlockBorderWrapper"] {
+    border-radius: var(--ld-radius);
+}
+
+[data-testid="stVerticalBlockBorderWrapper"]
+[data-testid="stVerticalBlockBorderWrapper"] {
+    box-shadow: none;
+}
+
+
+/* 08. 數據卡片 Metrics */
+
+[data-testid="stMetric"] {
+    background-color: var(--ld-white);
+    border: 1px solid var(--ld-border);
+    border-radius: var(--ld-radius);
+    padding: 18px;
+    box-shadow: var(--ld-shadow);
+}
+
+[data-testid="stMetricLabel"] {
+    color: var(--ld-muted);
+}
+
+[data-testid="stMetricValue"] {
+    color: var(--ld-primary);
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+}
+
+
+/* 09. 分頁 Tabs */
+
+[data-testid="stTabs"] [role="tablist"] {
+    gap: 12px;
+}
+
+[data-testid="stTabs"] [role="tab"] {
+    padding: 10px 14px;
+    font-weight: 600;
+}
+
+[data-testid="stTabs"] [role="tab"][aria-selected="true"] {
+    color: var(--ld-primary);
+}
+
+
+/* 10. 展開區塊 Expander */
+
+[data-testid="stExpander"] details {
+    border: 1px solid var(--ld-border);
+    border-radius: 12px;
+    background-color: rgba(255, 255, 255, 0.6);
+}
+
+[data-testid="stExpander"] summary {
+    color: var(--ld-brown);
+    padding: 12px 15px;
+}
+
+[data-testid="stExpander"] summary:hover {
+    background-color: var(--ld-soft-orange);
+}
+
+
+/* 11. 學習進度條 */
+
+[data-testid="stProgress"] [role="progressbar"] > div {
+    background: linear-gradient(
+        90deg,
+        var(--ld-primary),
+        var(--ld-orange)
+    );
+
+    border-radius: 999px;
+}
+
+
+/* 12. 分隔線 */
+
+.stApp hr {
+    border: none;
+    border-top: 1px solid var(--ld-border);
+    margin: 1.5rem 0;
+}
+
+
+/* 13. 品牌 LOGO 容器 */
+
+.ld-brand {
+    text-align: center;
+    padding: 12px 8px 20px;
+}
+
+.ld-brand img {
+    display: block;
+    width: 100%;
+    max-width: 220px;
+    height: auto;
+    margin: 0 auto;
+}
+
+.ld-brand-caption {
+    font-size: 12px;
+    letter-spacing: 1px;
+    color: var(--ld-muted);
+}
+
+
+/* 14. 首頁雜誌式主視覺 */
+
+.ld-hero {
+    position: relative;
+    overflow: hidden;
+
+    background: linear-gradient(
+        120deg,
+        #FFF0CE 0%,
+        #FCE5D8 100%
+    );
+
+    border: 1px solid var(--ld-border);
+    border-radius: 22px;
+    padding: 32px;
+    margin-bottom: 24px;
+}
+
+.ld-eyebrow {
+    font-family: var(--ld-font);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2.5px;
+    color: var(--ld-primary);
+    text-transform: uppercase;
+}
+
+.ld-hero-title {
+    font-family: var(--ld-serif);
+    font-size: clamp(28px, 4vw, 48px);
+    font-weight: 700;
+    color: var(--ld-brown);
+    line-height: 1.2;
+    margin: 12px 0;
+}
+
+.ld-hero-title em {
+    color: var(--ld-primary);
+}
+
+.ld-hero-description {
+    font-size: 15px;
+    color: var(--ld-text);
+    line-height: 1.8;
+    max-width: 720px;
+}
+
+
+/* 15. 共用章節標題 */
+
+.ld-section {
+    margin-top: 26px;
+    margin-bottom: 18px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--ld-border);
+}
+
+.ld-section-title {
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--ld-brown);
+}
+
+.ld-section-en {
+    font-size: 11px;
+    letter-spacing: 2px;
+    font-weight: 600;
+    color: var(--ld-primary);
+    margin-bottom: 6px;
+}
+
+
+/* 16. 新聞卡片預留樣式 */
+
+.ld-news-card {
+    background-color: var(--ld-white);
+    border: 1px solid var(--ld-border);
+    border-radius: var(--ld-radius);
+    padding: 24px;
+    margin-bottom: 16px;
+    box-shadow: var(--ld-shadow);
+}
+
+.ld-news-title {
+    font-family: var(--ld-serif);
+    color: var(--ld-brown);
+    font-size: 24px;
+    font-weight: 700;
+    line-height: 1.4;
+}
+
+.ld-news-meta {
+    color: var(--ld-muted);
+    font-size: 12px;
+    margin: 8px 0;
+}
+
+.ld-news-summary {
+    color: var(--ld-text);
+    line-height: 1.9;
+    font-size: 15px;
+}
+
+
+/* 17. 語言與難度標籤 */
+
+.ld-tag {
+    display: inline-block;
+    padding: 5px 12px;
+    border-radius: 999px;
+    margin: 3px 4px 3px 0;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.ld-tag-english {
+    background-color: #FCE5D8;
+    color: #91452F;
+}
+
+.ld-tag-vietnamese {
+    background-color: #FFF0CE;
+    color: #79521D;
+}
+
+.ld-tag-beginner {
+    background-color: #F3E6D5;
+    color: #795738;
+}
+
+.ld-tag-intermediate {
+    background-color: #FCE5D8;
+    color: #91452F;
+}
+
+.ld-tag-advanced {
+    background-color: #F3D6D0;
+    color: #8F392E;
+}
+
+
+/* 18. 品牌頁尾 */
+
+.ld-footer {
+    border-top: 1px solid var(--ld-border);
+    margin-top: 36px;
+    padding-top: 20px;
+    text-align: center;
+    color: var(--ld-muted);
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+
+/* 19. 響應式版面 */
+
+@media (max-width: 768px) {
+
+    [data-testid="stMainBlockContainer"] {
+        padding: 1.5rem 1rem 2rem;
+    }
+
+    .ld-hero {
+        padding: 22px;
+    }
+
+    .ld-news-card {
+        padding: 18px;
+    }
+
+    .ld-news-title {
+        font-size: 20px;
+    }
+
+    [data-testid="stMetric"] {
+        padding: 12px;
+    }
+}
+
+
+/* 20. 減少動畫偏好 */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .stButton > button,
+    .stDownloadButton > button,
+    .stFormSubmitButton > button,
+    [data-testid="stSidebar"] label {
+        transition: none;
+    }
+}
+
+/* ================= END ================= */
+
+
+/* ==================================================
+   LinguaDaily V08
+   Warm Editorial Refinement V02
+   品牌視覺細節優化
+   ================================================== */
+
+
+/* 21. 主內容版面寬度 */
+
+[data-testid="stMainBlockContainer"],
+[data-testid="stMain"] .block-container {
+    width: 100%;
+    max-width: 1440px;
+    padding-left: 3rem;
+    padding-right: 3rem;
+}
+
+
+/* 22. 側邊欄品牌識別 */
+
+[data-testid="stSidebar"] {
+    background: linear-gradient(
+        180deg,
+        #FFF0DF 0%,
+        #EBD8C4 100%
+    );
+}
+
+.ld-brand {
+    padding: 8px 0 12px;
+}
+
+.ld-brand img {
+    width: 100%;
+    max-width: 240px;
+}
+
+.ld-brand-caption {
+    font-size: 11px;
+    color: #795738;
+}
+
+
+/* 23. 側邊欄選取效果 */
+
+[data-testid="stSidebar"]
+[role="radiogroup"] label {
+    width: 100%;
+    min-height: 40px;
+    box-sizing: border-box;
+}
+
+[data-testid="stSidebar"]
+[role="radiogroup"] label:has(input:checked) {
+    background: #F8D8C5;
+    box-shadow: inset 4px 0 0 #B94F36;
+    border-radius: 10px;
+}
+
+
+/* 24. 暖陽主視覺 */
+
+.ld-hero {
+    background:
+        radial-gradient(
+            circle at 92% 12%,
+            rgba(246, 196, 83, 0.45),
+            transparent 38%
+        ),
+        linear-gradient(
+            115deg,
+            #FFF0CE 0%,
+            #FCE5D8 65%,
+            #F5C8AE 100%
+        );
+
+    border: 1px solid #E7C6A8;
+    border-radius: 24px;
+    padding: 42px;
+    min-height: 220px;
+    box-shadow: 0 5px 22px
+        rgba(91, 57, 34, 0.06);
+}
+
+.ld-hero-title {
+    font-size: clamp(30px, 4vw, 52px);
+    margin: 16px 0;
+}
+
+.ld-hero-description {
+    font-size: 16px;
+    line-height: 1.9;
+}
+
+
+/* 25. 數據卡片暖色點綴 */
+
+[data-testid="stMetric"] {
+    background: linear-gradient(
+        145deg,
+        #FFFFFF,
+        #FFF9F2
+    );
+
+    border: 1px solid #E8D5C2;
+    border-top: 3px solid #E76F51;
+    border-radius: 16px;
+    padding: 20px;
+}
+
+[data-testid="stMetricValue"] {
+    color: #B94F36;
+}
+
+
+/* 26. 雜誌式章節標題 */
+
+.ld-section {
+    border-bottom: 1px solid #DDBFA3;
+    margin-top: 30px;
+}
+
+.ld-section-title {
+    font-size: 26px;
+    color: #5B3922;
+}
+
+.ld-section-en {
+    color: #B94F36;
+    font-size: 11px;
+    letter-spacing: 2.5px;
+}
+
+
+/* 27. 新聞閱讀文字 */
+
+.ld-news-title {
+    font-size: clamp(22px, 2.5vw, 28px);
+    line-height: 1.4;
+}
+
+.ld-news-summary {
+    font-size: 16px;
+    line-height: 1.9;
+}
+
+.ld-news-meta {
+    font-size: 13px;
+}
+
+
+/* 28. 暖色資訊提示 */
+
+[data-testid="stAlert"] {
+    border-radius: 12px;
+}
+
+
+/* 29. 響應式調整 */
+
+@media (max-width: 768px) {
+
+    [data-testid="stMainBlockContainer"],
+    [data-testid="stMain"] .block-container {
+        padding-left: 1rem;
+        padding-right: 1rem;
+    }
+
+    .ld-hero {
+        padding: 24px;
+        min-height: auto;
+    }
+
+    .ld-hero-title {
+        font-size: 32px;
+    }
+
+    .ld-hero-description {
+        font-size: 14px;
+    }
+
+    [data-testid="stMetric"] {
+        padding: 12px;
+    }
+}
+
+/* ============== V02 END ============== */
+
+
+/* ==========================================
+   STEP 28.8 Formal UI Integration
+   ========================================== */
+
+.ld-brand {
+    padding: 0 0 4px;
+}
+
+.ld-brand img {
+    max-width: 180px;
+}
+
+[data-testid="stSidebar"] hr {
+    margin: 0.7rem 0;
+}
+
+[data-testid="stSidebar"]
+[role="radiogroup"] label {
+    min-height: 36px;
+    padding: 7px 9px;
+}
+
+[data-testid="stSidebar"]
+[role="radiogroup"] label p {
+    font-size: 13px;
+}
+
+.ld-formal-hero {
+    display: flex;
+    align-items: center;
+    min-height: 250px;
+    padding: 32px;
+    overflow: hidden;
+}
+
+.ld-hero-copy {
+    position: relative;
+    z-index: 1;
+    width: 65%;
+}
+
+.ld-hero-art {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    width: 42%;
+    pointer-events: none;
+}
+
+.ld-hero-art img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.ld-hero-copy .ld-hero-title {
+    font-size: clamp(30px, 3.5vw, 50px);
+}
+
+.ld-page-heading {
+    margin-bottom: 24px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid #DDBFA3;
+}
+
+.ld-page-heading h1 {
+    margin: 8px 0;
+}
+
+@media (max-width: 768px) {
+
+    .ld-formal-hero {
+        min-height: 210px;
+        padding: 24px;
+    }
+
+    .ld-hero-copy {
+        width: 100%;
+    }
+
+    .ld-hero-art {
+        opacity: 0.15;
+        width: 60%;
+    }
+
+}
+
+/* ========== STEP 28.8 END ========== */
+
+/* ==========================================
+   STEP 29 News UI readability
+   ========================================== */
+
+[data-testid="stCaptionContainer"],
+[data-testid="stCaptionContainer"] p {
+    color: #79553C !important;
+    opacity: 1 !important;
+}
+
+.ld-section-en {
+    color: #89634D !important;
+    opacity: 1 !important;
+}
+
+.ld-news-meta {
+    color: #79553C !important;
+}
+
+.ld-analysis-label {
+    color: #79553C !important;
+}
+
+.ld-bar-label {
+    color: #79553C !important;
+}
+
+.ld-keyword-chip {
+    color: #79553C !important;
+}
+
+
+
+/* ==========================================
+   STEP 30.3
+   Vocabulary Essentials
+   ========================================== */
+
+/* 1. 詞彙區標題 */
+
+.ld-vocab-section-en {
+    color: #89634D;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    margin-top: 12px;
+    margin-bottom: 6px;
+}
+
+.ld-vocab-section-title {
+    color: #5B3922;
+    font-size: 24px;
+    font-weight: 700;
+    margin-bottom: 6px;
+}
+
+.ld-vocab-section-description {
+    color: #79553C;
+    font-size: 13px;
+    line-height: 1.7;
+    margin-bottom: 16px;
+}
+
+
+/* 2. 單字卡片標題 */
+
+.ld-vocab-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    padding: 8px 0 12px;
+}
+
+.ld-vocab-rank {
+    color: #D99832;
+    font-family: Georgia, serif;
+    font-size: 30px;
+    font-weight: 700;
+    line-height: 1.2;
+    min-width: 40px;
+}
+
+.ld-vocab-main {
+    flex: 1;
+    min-width: 0;
+}
+
+.ld-vocab-word {
+    color: #5B3922;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(22px, 3vw, 30px);
+    font-weight: 700;
+    line-height: 1.35;
+    overflow-wrap: anywhere;
+    margin-bottom: 6px;
+}
+
+.ld-vocab-meaning {
+    color: #79553C;
+    font-size: 16px;
+    line-height: 1.65;
+    overflow-wrap: anywhere;
+}
+
+
+/* 3. 難度標籤 */
+
+.ld-vocab-level {
+    display: inline-block;
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.ld-vocab-level-beginner {
+    background: #F1E4D4;
+    color: #79553C;
+}
+
+.ld-vocab-level-intermediate {
+    background: #FBE6BA;
+    color: #80561F;
+}
+
+.ld-vocab-level-advanced {
+    background: #F2D8CF;
+    color: #9D402C;
+}
+
+.ld-vocab-level-default {
+    background: #EFE5DA;
+    color: #79553C;
+}
+
+
+/* 4. 詞彙輔助資訊 */
+
+.ld-vocab-meta {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+    color: #79553C;
+    font-size: 13px;
+    padding: 10px 0 2px;
+}
+
+.ld-vocab-meta strong {
+    color: #B94F36;
+    font-weight: 700;
+}
+
+
+/* 5. 已收藏狀態 */
+
+.ld-vocab-saved {
+    background: #F5E7D7;
+    color: #79553C;
+    border: 1px solid #EBD8C4;
+    border-radius: 9px;
+    padding: 11px 14px;
+    text-align: center;
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+
+/* 6. 品牌頁尾 */
+
+.ld-vocab-footer {
+    text-align: center;
+    color: #89634D;
+    font-family: Georgia, serif;
+    font-size: 13px;
+    letter-spacing: 0.5px;
+    margin-top: 18px;
+    margin-bottom: 10px;
+}
+
+
+/* 7. 響應式版面 */
+
+@media (max-width: 600px) {
+
+    .ld-vocab-header {
+        gap: 10px;
+    }
+
+    .ld-vocab-rank {
+        font-size: 24px;
+        min-width: 30px;
+    }
+
+    .ld-vocab-word {
+        font-size: 22px;
+    }
+
+    .ld-vocab-meaning {
+        font-size: 14px;
+    }
+
+    .ld-vocab-level {
+        padding: 4px 8px;
+        font-size: 11px;
+    }
+
+    .ld-vocab-section-title {
+        font-size: 21px;
+    }
+
+    .ld-vocab-meta {
+        font-size: 12px;
+    }
+
+}
+
+
+/* ==========================================
+   STEP 30.4
+   Personal Vocabulary Library
+   ========================================== */
+
+
+/* 1. 單字庫統計卡片 */
+
+.ld-library-metric {
+    background: #FFFDF8;
+    border: 1px solid #EBD8C4;
+    border-radius: 14px;
+    padding: 15px 16px;
+    min-height: 130px;
+    box-shadow: 0 3px 12px rgba(91, 57, 34, 0.04);
+    margin-bottom: 8px;
+}
+
+.ld-library-metric-line {
+    height: 4px;
+    border-radius: 10px;
+    margin-bottom: 12px;
+}
+
+.ld-library-metric-en {
+    color: #89634D;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.8px;
+    overflow-wrap: anywhere;
+    margin-bottom: 7px;
+}
+
+.ld-library-metric-value {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(24px, 3vw, 34px);
+    font-weight: 700;
+    line-height: 1.3;
+    overflow-wrap: anywhere;
+    margin-bottom: 5px;
+}
+
+.ld-library-metric-label {
+    color: #5B3922;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+
+/* 2. 搜尋結果 */
+
+.ld-library-results {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    background: #F5E7D7;
+    border: 1px solid #EBD8C4;
+    border-radius: 9px;
+    padding: 11px 15px;
+    margin: 12px 0;
+    color: #79553C;
+    font-size: 13px;
+}
+
+.ld-library-results span {
+    color: #89634D;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.ld-library-results strong {
+    color: #5B3922;
+}
+
+
+/* 3. 收藏單字標題 */
+
+.ld-library-word-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 8px 0;
+}
+
+.ld-library-word-main {
+    flex: 1;
+    min-width: 0;
+}
+
+.ld-library-word {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(24px, 3vw, 32px);
+    font-weight: 700;
+    line-height: 1.35;
+    color: #5B3922;
+    overflow-wrap: anywhere;
+    margin-bottom: 7px;
+}
+
+.ld-library-meaning {
+    color: #79553C;
+    font-size: 16px;
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+}
+
+
+/* 4. 語言及難度標籤 */
+
+.ld-library-tags {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 7px;
+    margin: 8px 0 14px;
+}
+
+.ld-library-language {
+    display: inline-block;
+    background: #F5E7D7;
+    color: #79553C;
+    border-radius: 20px;
+    padding: 5px 12px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+
+/* 5. 學習狀態標籤 */
+
+.ld-library-status {
+    display: inline-block;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.ld-library-status-not-started {
+    background: #EFE5DA;
+    color: #79553C;
+}
+
+.ld-library-status-learning {
+    background: #FBE6BA;
+    color: #80561F;
+}
+
+.ld-library-status-mastered {
+    background: #F2D8CF;
+    color: #9D402C;
+}
+
+
+/* 6. 收藏來源及日期 */
+
+.ld-library-source {
+    color: #89634D;
+    font-size: 12px;
+    line-height: 1.8;
+    background: #FFF8F0;
+    border-left: 3px solid #EBD8C4;
+    border-radius: 0 7px 7px 0;
+    padding: 10px 13px;
+    margin: 8px 0;
+    overflow-wrap: anywhere;
+}
+
+
+/* 7. 響應式版面 */
+
+@media (max-width: 600px) {
+
+    .ld-library-metric {
+        padding: 12px;
+        min-height: 110px;
+    }
+
+    .ld-library-metric-value {
+        font-size: 24px;
+    }
+
+    .ld-library-metric-en {
+        font-size: 9px;
+    }
+
+    .ld-library-word {
+        font-size: 24px;
+    }
+
+    .ld-library-meaning {
+        font-size: 14px;
+    }
+
+    .ld-library-status {
+        padding: 5px 9px;
+        font-size: 11px;
+    }
+
+    .ld-library-word-header {
+        gap: 8px;
+    }
+
+    .ld-library-source {
+        font-size: 11px;
+    }
+
+}
+
+
+/* ==========================================
+   STEP 30.5
+   LinguaDaily Reading Lab
+   ========================================== */
+
+
+/* 1. Reading Lab 品牌橫幅 */
+
+.ld-reading-hero {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(
+        135deg,
+        #FFF8F0 0%,
+        #F1E2CF 65%,
+        #EBD8C4 100%
+    );
+    border: 1px solid #EBD8C4;
+    border-radius: 20px;
+    padding: 30px;
+    margin-bottom: 24px;
+}
+
+.ld-reading-hero-en {
+    color: #89634D;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    margin-bottom: 16px;
+}
+
+.ld-reading-hero-icon {
+    position: absolute;
+    right: 35px;
+    top: 40px;
+    font-size: 85px;
+    opacity: 0.35;
+    pointer-events: none;
+}
+
+.ld-reading-hero-title {
+    position: relative;
+    color: #5B3922;
+    font-size: clamp(26px, 4vw, 40px);
+    font-weight: 700;
+    line-height: 1.3;
+    margin-bottom: 5px;
+}
+
+.ld-reading-hero-subtitle {
+    position: relative;
+    font-family: Georgia, serif;
+    font-size: 28px;
+    font-style: italic;
+    color: #B94F36;
+    margin-bottom: 16px;
+}
+
+.ld-reading-hero-description {
+    position: relative;
+    color: #79553C;
+    font-size: 15px;
+    line-height: 1.8;
+    margin-bottom: 24px;
+}
+
+
+/* 2. 閱讀資源統計 */
+
+.ld-reading-hero-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    border-top: 1px solid #D8B99A;
+    padding-top: 20px;
+}
+
+.ld-reading-hero-stat {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+}
+
+.ld-reading-hero-stat strong {
+    font-family: Georgia, serif;
+    color: #B94F36;
+    font-size: 32px;
+    line-height: 1.2;
+}
+
+.ld-reading-hero-stat span {
+    color: #79553C;
+    font-size: 13px;
+}
+
+
+/* 3. 目前學習語言 */
+
+.ld-reading-language {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+    background: #F5E7D7;
+    border: 1px solid #EBD8C4;
+    border-radius: 10px;
+    padding: 13px 16px;
+    margin-bottom: 8px;
+    color: #79553C;
+    font-size: 13px;
+}
+
+.ld-reading-language strong {
+    color: #B94F36;
+    font-size: 14px;
+}
+
+
+/* 4. 分級閱讀卡片 */
+
+.ld-reading-card {
+    border-left: 4px solid #EBD8C4;
+    border-radius: 0 8px 8px 0;
+    padding: 14px 16px;
+    margin-bottom: 8px;
+    background: #FFFDF8;
+}
+
+.ld-reading-selected {
+    border-left-color: #B94F36;
+    background: #F5E7D7;
+}
+
+.ld-reading-card-top {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 14px;
+}
+
+.ld-reading-level-en {
+    color: #89634D;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.8px;
+}
+
+.ld-reading-number {
+    margin-left: auto;
+    color: #A87828;
+    font-family: Georgia, serif;
+    font-size: 26px;
+    font-weight: 700;
+}
+
+.ld-reading-card-title {
+    color: #5B3922;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(20px, 3vw, 27px);
+    font-weight: 700;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+    margin-bottom: 6px;
+}
+
+.ld-reading-card-zh {
+    color: #79553C;
+    font-size: 16px;
+    line-height: 1.6;
+    margin-bottom: 10px;
+}
+
+.ld-reading-card-description {
+    color: #89634D;
+    font-size: 13px;
+    line-height: 1.7;
+    margin-bottom: 8px;
+}
+
+.ld-reading-card-category {
+    color: #79553C;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+
+/* 5. 正在閱讀的文章 */
+
+.ld-reading-current {
+    padding: 12px 4px;
+}
+
+.ld-reading-current-en {
+    color: #B94F36;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    margin-bottom: 12px;
+}
+
+.ld-reading-current-title {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(26px, 4vw, 38px);
+    font-weight: 700;
+    line-height: 1.4;
+    color: #5B3922;
+    overflow-wrap: anywhere;
+    margin-bottom: 8px;
+}
+
+.ld-reading-current-zh {
+    color: #79553C;
+    font-size: 19px;
+    line-height: 1.6;
+    margin-bottom: 16px;
+}
+
+.ld-reading-current-tags {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 7px;
+    margin-bottom: 20px;
+}
+
+
+/* 6. 閱讀學習功能提示 */
+
+.ld-reading-tools {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    padding-top: 12px;
+    border-top: 1px solid #EBD8C4;
+}
+
+.ld-reading-tools span {
+    display: block;
+    background: #F5E7D7;
+    color: #79553C;
+    border-radius: 8px;
+    padding: 10px 6px;
+    font-size: 13px;
+    text-align: center;
+}
+
+
+/* 7. 響應式版面 */
+
+@media (max-width: 600px) {
+
+    .ld-reading-hero {
+        padding: 20px;
+    }
+
+    .ld-reading-hero-icon {
+        right: 18px;
+        top: 42px;
+        font-size: 52px;
+        opacity: 0.2;
+    }
+
+    .ld-reading-hero-title {
+        font-size: 27px;
+    }
+
+    .ld-reading-hero-subtitle {
+        font-size: 23px;
+    }
+
+    .ld-reading-hero-description {
+        font-size: 13px;
+    }
+
+    .ld-reading-hero-stat strong {
+        font-size: 26px;
+    }
+
+    .ld-reading-hero-stat span {
+        font-size: 11px;
+    }
+
+    .ld-reading-card {
+        padding: 12px;
+    }
+
+    .ld-reading-card-title {
+        font-size: 22px;
+    }
+
+    .ld-reading-card-zh {
+        font-size: 14px;
+    }
+
+    .ld-reading-current-title {
+        font-size: 26px;
+    }
+
+    .ld-reading-current-zh {
+        font-size: 16px;
+    }
+
+    .ld-reading-tools {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .ld-reading-tools span {
+        font-size: 12px;
+    }
+
+}
+
+/* ==========================================
+   STEP 30.5.4
+   Multilingual Typography Optimization
+   ========================================== */
+
+.ld-reading-card-title,
+.ld-reading-current-title,
+.ld-vocab-word,
+.ld-library-word {
+    font-family:
+        "Times New Roman",
+        "Noto Serif",
+        Georgia,
+        serif;
+
+    letter-spacing: normal;
+    font-variant-ligatures: normal;
+    line-height: 1.5;
+}
+
+
+/* ==========================================
+   STEP 31
+   Vocabulary Mastery Progress
+   ========================================== */
+
+.ld-mastery-group {
+    margin: 14px 0 22px;
+}
+
+.ld-mastery-label {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 8px;
+    color: #79553C;
+    font-size: 14px;
+}
+
+.ld-mastery-label strong {
+    color: #5B3922;
+    font-weight: 600;
+}
+
+.ld-mastery-label span {
+    color: #89634D;
+    font-size: 13px;
+}
+
+.ld-mastery-track {
+    display: block;
+    width: 100%;
+    height: 11px;
+    background: #EFE5DA;
+    border-radius: 20px;
+    overflow: hidden;
+    padding: 0;
+    border: none;
+}
+
+.ld-mastery-fill {
+    display: block;
+    height: 100%;
+    min-width: 0;
+    max-width: 100%;
+    padding: 0;
+    margin: 0;
+    border: none;
+    border-radius: 20px;
+    transition: width 0.3s ease;
+}
+
+
+/* ==========================================
+   LinguaDaily V08
+   Global Alert Color Optimization
+   全站提示框品牌配色統一
+   ========================================== */
+
+/* 全站提示框預設樣式 */
+
+[data-testid="stAlert"] {
+    --ld-alert-bg: #F3E7D8;
+    --ld-alert-text: #79553C;
+    --ld-alert-border: #EBD8C4;
+    --ld-alert-accent: #89634D;
+}
+
+/* SUCCESS 成功訊息 */
+
+[data-testid="stAlert"]:has(
+    [data-testid="stAlertContentSuccess"]
+),
+[data-testid="stAlert"]:has(
+    [kind="positive"]
+),
+[data-testid="stAlert"]:has(
+    [kind="success"]
+),
+[data-testid="stAlert"]:has(
+    [data-baseweb="notification-positive"]
+) {
+    --ld-alert-bg: #FBE7DD;
+    --ld-alert-text: #99412D;
+    --ld-alert-border: #EBD8C4;
+    --ld-alert-accent: #B94F36;
+}
+
+/* INFO 一般資訊 */
+
+[data-testid="stAlert"]:has(
+    [data-testid="stAlertContentInfo"]
+),
+[data-testid="stAlert"]:has(
+    [kind="info"]
+) {
+    --ld-alert-bg: #F3E7D8;
+    --ld-alert-text: #79553C;
+    --ld-alert-border: #EBD8C4;
+    --ld-alert-accent: #89634D;
+}
+
+/* WARNING 提醒訊息 */
+
+[data-testid="stAlert"]:has(
+    [data-testid="stAlertContentWarning"]
+),
+[data-testid="stAlert"]:has(
+    [kind="warning"]
+),
+[data-testid="stAlert"]:has(
+    [data-baseweb="notification-warning"]
+) {
+    --ld-alert-bg: #F8E8CD;
+    --ld-alert-text: #80551F;
+    --ld-alert-border: #EBD8C4;
+    --ld-alert-accent: #D5A34E;
+}
+
+/* ERROR 錯誤訊息 */
+
+[data-testid="stAlert"]:has(
+    [data-testid="stAlertContentError"]
+),
+[data-testid="stAlert"]:has(
+    [kind="negative"]
+),
+[data-testid="stAlert"]:has(
+    [kind="error"]
+) {
+    --ld-alert-bg: #F5DFD9;
+    --ld-alert-text: #92372D;
+    --ld-alert-border: #E8C3BA;
+    --ld-alert-accent: #C45A49;
+}
+
+/* 統一提示框背景與外框 */
+
+[data-testid="stAlert"] > div,
+[data-testid="stAlert"] [data-baseweb="notification"],
+[data-testid="stAlert"] [role="alert"] {
+    background-color: var(--ld-alert-bg) !important;
+    color: var(--ld-alert-text) !important;
+    border: 1px solid var(--ld-alert-border) !important;
+    border-left: 4px solid var(--ld-alert-accent) !important;
+    border-radius: 10px !important;
+    box-shadow: none !important;
+}
+
+/* 清除預設綠色及藍色文字 */
+
+[data-testid="stAlert"] *,
+[data-testid="stAlert"] p,
+[data-testid="stAlert"] span,
+[data-testid="stAlert"] strong,
+[data-testid="stAlert"] a,
+[data-testid="stAlert"] [data-testid="stMarkdownContainer"] {
+    color: var(--ld-alert-text) !important;
+}
+
+/* 統一提示圖示顏色 */
+
+[data-testid="stAlert"] svg {
+    color: var(--ld-alert-accent) !important;
+    fill: currentColor;
+}
+
+/* ==========================================
+   End of Global Alert Optimization
+   ========================================== */
+
+
+
+/* =========================================================
+   LinguaDaily - Metric Delta Brand Colors
+   STEP 32.6.3
+   數據變化指標品牌配色
+   ========================================================= */
+
+/* 預設及中性數據變化指標 */
+[data-testid="stMetricDelta"] {
+    background-color: #EFE5DA !important;
+    color: #89634D !important;
+}
+
+/* 正向成長 */
+[data-testid="stMetricDelta"]:has(
+    [data-testid="stMetricDeltaIcon-Up"]
+) {
+    background-color: #F5E7D7 !important;
+    color: #B94F36 !important;
+}
+
+/* 負向下降 */
+[data-testid="stMetricDelta"]:has(
+    [data-testid="stMetricDeltaIcon-Down"]
+) {
+    background-color: #F5DFD9 !important;
+    color: #92372D !important;
+}
+
+/* 指標內部文字 */
+[data-testid="stMetricDelta"] span,
+[data-testid="stMetricDelta"] p,
+[data-testid="stMetricDelta"] div {
+    color: inherit !important;
+    background-color: transparent !important;
+}
+
+/* 上升及下降箭頭 */
+[data-testid="stMetricDelta"] svg {
+    color: inherit !important;
+    fill: currentColor !important;
+}
+
+
+
+/* ==================================================
+   STEP 33.0.1.1
+   Vietnamese Typography Optimization
+   越南文字體與聲調符號修正
+   ================================================== */
+
+.ld-news-title[lang="vi"],
+.ld-reading-card-title[lang="vi"],
+.ld-reading-current-title[lang="vi"],
+.ld-vocab-word[lang="vi"],
+.ld-library-word[lang="vi"] {
+
+    font-family:
+        Arial,
+        "Segoe UI",
+        "Noto Sans",
+        sans-serif !important;
+
+    line-height: 1.6 !important;
+
+    letter-spacing: normal !important;
+
+    word-spacing: normal !important;
+
+    font-kerning: normal;
+
+    font-variant-ligatures: normal;
+
+    padding-top: 3px;
+
+    padding-bottom: 3px;
+
+    overflow-wrap: break-word;
+
+    word-break: normal;
+
+}
+
+
+/* ==================================================
+   STEP 33.0.3.1
+   Quiz Result Color Optimization
+   測驗作答紀錄配色優化
+   ================================================== */
+
+.ld-quiz-result {
+
+    display: block;
+
+    width: 100%;
+
+    box-sizing: border-box;
+
+    padding: 12px 16px;
+
+    margin-top: 8px;
+
+    margin-bottom: 4px;
+
+    border-radius: 10px;
+
+    font-size: 14px;
+
+    font-weight: 600;
+
+    line-height: 1.6;
+
+}
+
+
+/* 答對：暖金黃色 */
+
+.ld-quiz-correct {
+
+    background-color: #F8E8CD;
+
+    color: #80551F;
+
+    border: 1px solid #EBD8C4;
+
+    border-left: 4px solid #E9B85F;
+
+}
+
+
+/* 答錯：暖磚紅色 */
+
+.ld-quiz-wrong {
+
+    background-color: #F5DFD9;
+
+    color: #92372D;
+
+    border: 1px solid #E8C3BA;
+
+    border-left: 4px solid #C45A49;
+
+}
+
+
+/* 未作答：中性大地色 */
+
+.ld-quiz-unanswered {
+
+    background-color: #F3E7D8;
+
+    color: #79553C;
+
+    border: 1px solid #EBD8C4;
+
+    border-left: 4px solid #B99A7D;
+
+}

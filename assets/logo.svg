@@ -1,0 +1,120 @@
+
+<svg xmlns="http://www.w3.org/2000/svg"
+     viewBox="0 0 420 290"
+     role="img"
+     aria-label="LinguaDaily - Learn a little. Grow every day.">
+
+  <defs>
+    <linearGradient id="orangeLeaf"
+                    x1="0%" y1="0%"
+                    x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#E76F51"/>
+      <stop offset="100%" stop-color="#C45A49"/>
+    </linearGradient>
+
+    <linearGradient id="yellowLeaf"
+                    x1="0%" y1="0%"
+                    x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F6C453"/>
+      <stop offset="100%" stop-color="#D99832"/>
+    </linearGradient>
+  </defs>
+
+  <!-- 品牌圖形 -->
+  <g transform="translate(120 10)">
+
+    <path d="M18 66 Q15 12 119 15"
+          fill="none"
+          stroke="#E9B85F"
+          stroke-width="3"
+          stroke-linecap="round"/>
+
+    <path d="M90 131
+             Q55 106 16 118
+             L26 69
+             Q65 61 90 96
+             Q115 61 154 69
+             L164 118
+             Q125 106 90 131Z"
+          fill="#FFF8F0"
+          stroke="#5B3922"
+          stroke-width="5"
+          stroke-linejoin="round"/>
+
+    <path d="M90 128 Q86 75 103 44"
+          fill="none"
+          stroke="#80542C"
+          stroke-width="4"
+          stroke-linecap="round"/>
+
+    <path d="M93 79
+             C55 79 39 55 35 30
+             C65 34 90 42 93 79Z"
+          fill="url(#orangeLeaf)"/>
+
+    <path d="M96 64
+             C89 26 119 22 148 8
+             C146 45 130 65 96 64Z"
+          fill="url(#yellowLeaf)"/>
+
+    <path d="M43 40 Q75 54 92 78
+             M138 20 Q108 39 96 64"
+          fill="none"
+          stroke="#FFF8F0"
+          stroke-width="2.5"
+          stroke-linecap="round"/>
+
+    <path d="M36 84 Q61 79 78 98
+             M32 97 Q57 92 78 110
+             M102 98 Q125 79 144 84
+             M102 110 Q125 92 148 97"
+          fill="none"
+          stroke="#EBD8C4"
+          stroke-width="3"
+          stroke-linecap="round"/>
+
+    <path d="M126 4
+             L129 12 L137 15
+             L129 18 L126 26
+             L123 18 L115 15
+             L123 12Z"
+          fill="#F6C453"/>
+
+  </g>
+
+  <!-- 英文品牌標準字 -->
+  <text x="210"
+        y="200"
+        text-anchor="middle"
+        font-family="Georgia, Times New Roman, serif"
+        font-size="55"
+        font-weight="bold"
+        fill="#5B3922">LinguaDaily</text>
+
+  <!-- 品牌標語 -->
+  <text x="210"
+        y="235"
+        text-anchor="middle"
+        font-family="Georgia, Times New Roman, serif"
+        font-size="19"
+        font-style="italic"
+        fill="#C45A49">Learn a little. Grow every day.</text>
+
+  <!-- 裝飾分隔線 -->
+  <path d="M90 260 H185 M235 260 H330"
+        fill="none"
+        stroke="#E9B85F"
+        stroke-width="1.5"/>
+
+  <!-- 底部小葉片 -->
+  <path d="M210 267
+           Q191 265 193 251
+           Q209 252 210 267Z"
+        fill="#E76F51"/>
+
+  <path d="M210 267
+           Q209 249 227 247
+           Q226 263 210 267Z"
+        fill="#F6C453"/>
+
+</svg>
